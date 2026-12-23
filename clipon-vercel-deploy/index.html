@@ -24,12 +24,18 @@
     content="Produk Digital clipON by Remal. — Digital Business Ecosystem. Mulai Dari Yang Kamu Punya."
   />
   <meta property="og:site_name" content="clipON." />
+  <meta property="og:image" content="./assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="clipON. — Produk Digital clipON by Remal." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="clipON. — Produk Digital clipON by Remal." />
   <meta
     name="twitter:description"
     content="Kumpulan produk digital siap pakai, tools praktis, dan aset edukasi modern lintas perangkat."
   />
+  <meta name="twitter:image" content="./assets/og-image.jpg" />
 
   <!-- Google Fonts: Instrument Sans, Bebas Neue & Geist Mono (Preserved Original Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -555,7 +561,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.5rem 0.95rem;
+      padding: 0.42rem 0.8rem;
       border-radius: 9999px;
       font-family: 'Geist Mono', monospace;
       font-size: 0.6875rem;
@@ -626,10 +632,176 @@
     .jalur-col.is-highlighted {
       background-color: rgba(216, 237, 224, 0.28);
     }
+
+    /* Interactive Brand Customizer Controls */
+    .brand-mode-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.9rem;
+      border: 1px solid var(--line);
+      background-color: transparent;
+      transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
+      cursor: pointer;
+    }
+    .brand-mode-btn:hover {
+      background-color: rgba(216, 237, 224, 0.35);
+      border-color: var(--sage);
+    }
+    .brand-mode-btn.is-active {
+      background-color: #ffffff;
+      border-color: var(--moss);
+      box-shadow: 0 10px 24px -18px rgba(11, 31, 27, 0.32);
+    }
+    .brand-mode-num {
+      font-family: 'Geist Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--paper-2);
+      color: var(--moss);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+    .brand-mode-btn.is-active .brand-mode-num {
+      background-color: var(--ink);
+      color: var(--sage);
+    }
+
+    /* Make paper-grid-bg gently transparent so interactive particles shine softly behind */
+    .paper-grid-bg {
+      background-color: transparent !important;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Fixed Subtle Interactive Background Particle Layer */
+    #bg-particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    /* Signature Interactive clipON Buttons (Slim, Elongated, Shimmer + Ripple + Arrow Micro-Motion) */
+    .btn-clipon {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 260ms ease,
+                  background-color 240ms ease,
+                  color 240ms ease,
+                  border-color 240ms ease;
+    }
+    .btn-clipon::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(158, 197, 171, 0.28) 48%, transparent 76%);
+      transform: translateX(-120%);
+      transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .btn-clipon:hover::before {
+      transform: translateX(120%);
+    }
+    .btn-clipon:hover {
+      background-color: var(--moss);
+      color: var(--paper);
+      border-color: var(--moss);
+      box-shadow: 0 12px 26px -12px rgba(35, 83, 71, 0.55);
+      transform: translateY(-1px);
+    }
+    .btn-clipon:active {
+      transform: translateY(0) scale(0.975);
+    }
+    .btn-clipon > * {
+      position: relative;
+      z-index: 1;
+    }
+    .btn-clipon-arrow {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease, color 240ms ease;
+    }
+    .btn-clipon:hover .btn-clipon-arrow {
+      transform: rotate(45deg) scale(1.06);
+      background-color: var(--mint-soft);
+      color: var(--ink);
+    }
+
+    /* Universal Ripple Pulse for Interactive Buttons */
+    .btn-ripple-circle {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(158, 197, 171, 0.55) 0%, rgba(158, 197, 171, 0) 70%);
+      transform: scale(0);
+      animation: clipon-ripple 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes clipon-ripple {
+      to {
+        transform: scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    /* Upgrade sleek proportions & tactile press on jalurs tabs & copy/drawer buttons */
+    .jalur-tab {
+      position: relative;
+      overflow: hidden;
+      padding: 0.34rem 0.72rem !important;
+      font-size: 0.625rem !important;
+    }
+    .jalur-tab:active {
+      transform: scale(0.96);
+    }
+    #copy-collab-template-btn,
+    #open-drawer-from-collab {
+      position: relative;
+      overflow: hidden;
+      height: 2.6rem;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      font-size: 0.8rem !important;
+      transition: transform 180ms ease, box-shadow 240ms ease, background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+    #copy-collab-template-btn:hover,
+    #open-drawer-from-collab:hover {
+      transform: translateY(-1px);
+    }
+    #copy-collab-template-btn:active,
+    #open-drawer-from-collab:active {
+      transform: scale(0.975);
+    }
+
+    /* Keep hero & footer solidly layered above background particles */
+    #hero-section,
+    #site-footer {
+      position: relative;
+      z-index: 3;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #bg-particles-canvas { display: none; }
+      .btn-clipon::before, .btn-ripple-circle { display: none; }
+    }
   </style>
 </head>
 
 <body class="bg-paper text-ink selection:bg-sage selection:text-ink">
+  <!-- Interactive Ambient Background Particles -->
+  <canvas id="bg-particles-canvas" aria-hidden="true"></canvas>
   <!-- =========================================================
        TOP SCROLL PROGRESS BAR (2.5px)
        ========================================================= -->
@@ -675,7 +847,6 @@
       <nav aria-label="Navigasi halaman" class="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-[0.14em] opacity-80">
         <a href="#about" class="hover:opacity-100 transition-opacity py-1 editorial-link">Tentang</a>
         <a href="#jalur" class="hover:opacity-100 transition-opacity py-1 editorial-link">3 Jalur</a>
-        <a href="#what-i-build" class="hover:opacity-100 transition-opacity py-1 editorial-link">Ekosistem</a>
         <a href="#projects" class="hover:opacity-100 transition-opacity py-1 editorial-link">Produk</a>
         <a href="#collaborate" class="hover:opacity-100 transition-opacity py-1 editorial-link">Kontak</a>
       </nav>
@@ -726,17 +897,6 @@
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 7.5a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0zM4.5 20.25a7.5 7.5 0 0 1 15 0" />
-      </svg>
-    </a>
-    <a
-      href="#what-i-build"
-      data-dock-target="what-i-build"
-      title="Ekosistem clipON"
-      aria-label="Ekosistem clipON"
-      class="dock-link size-10 sm:size-11 rounded-full flex items-center justify-center text-ink-soft hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-sage"
-    >
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 9l8-4.5M12 12v9M12 12L4 7.5" />
       </svg>
     </a>
     <a
@@ -820,7 +980,7 @@
         </p>
         <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm text-paper/80">
           <a href="#about" class="drawer-inpage-link hover:text-sage py-1">Tentang clipON</a>
-          <a href="#what-i-build" class="drawer-inpage-link hover:text-sage py-1">Ekosistem</a>
+          <a href="#jalur" class="drawer-inpage-link hover:text-sage py-1">3 Jalur</a>
           <a href="#projects" class="drawer-inpage-link hover:text-sage py-1">Katalog Produk</a>
           <a href="#collaborate" class="drawer-inpage-link text-sage py-1">Kontak &amp; Bantuan</a>
         </div>
@@ -902,15 +1062,18 @@
         <!-- Supporting Copy & CTAs -->
         <div class="hero-stagger hero-d3 max-w-2xl">
           <p class="text-sm sm:text-base lg:text-lg font-normal leading-relaxed text-paper/90 drop-shadow-[0_2px_12px_rgba(11,31,27,0.75)] mb-4 sm:mb-5">
-            Tidak perlu bingung pilih antara bikin produk sendiri atau langsung jualan. Di <strong class="font-semibold text-paper">clipON</strong>, pemula bisa langsung <strong class="font-semibold text-sage">jualan produk siap pakai</strong> sekaligus <strong class="font-semibold text-sage">belajar bikin produk sendiri</strong> dengan bantuan <strong class="font-semibold text-paper">39+ AI Tools Engine</strong>.
+            Bukan cuma <strong class="font-semibold text-paper">produk siap jual</strong> &amp; <strong class="font-semibold text-paper">39+ AI Tools</strong>. Di <strong class="font-semibold text-sage">clipON</strong>, kamu juga bisa <strong class="font-semibold text-sage">custom website brand sendiri</strong>—ganti banner, logo, nama, font, produk, hingga kelola member dengan leluasa.
           </p>
 
           <div class="flex flex-wrap items-center gap-2 mb-5 sm:mb-6 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.1em] text-paper/85">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink/80 border border-sage/35">
-              <span class="text-sage">&#10003;</span> Langsung Jualan (Reseller)
+              <span class="text-sage">&#10003;</span> Siap Jual (Reseller)
             </span>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink/80 border border-sage/35">
-              <span class="text-sage">&#10003;</span> Bikin Sendiri (39+ Tools)
+              <span class="text-sage">&#10003;</span> 39+ AI Tools (Creator)
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ink/80 border border-sage/35">
+              <span class="text-sage">&#10003;</span> Custom Web &amp; Member
             </span>
           </div>
 
@@ -943,7 +1106,7 @@
     <!-- =======================================================
          SECTION C — TENTANG CLIPON (SOFT SAGE PAPER EDITORIAL)
          ======================================================= -->
-    <section id="about" class="perf-section pt-6 sm:pt-9 lg:pt-10 pb-12 sm:pb-16 bg-paper paper-grid-bg text-ink">
+    <section id="about" class="perf-section pt-6 sm:pt-9 lg:pt-10 pb-6 sm:pb-8 bg-paper paper-grid-bg text-ink">
       <div class="max-w-7xl mx-auto px-5 sm:px-10">
         <!-- REMAL Intro Strip Right Above 01 -->
         <div class="reveal mb-6 sm:mb-7 pb-3.5 border-b border-line flex flex-wrap items-center justify-between gap-4 text-xs text-ink font-mono">
@@ -989,125 +1152,139 @@
           </div>
         </div>
 
-        <!-- Narrative Essay & 4 Benefit Principles -->
-        <div class="pt-10 sm:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <!-- Left Sticky Narrative Anchor -->
-          <div class="lg:col-span-4 lg:sticky lg:top-28 reveal">
-            <p class="eyebrow mb-3">Langkah Kecil Dimulai Hari Ini</p>
-            <p class="display-tight text-2xl sm:text-3xl font-semibold text-ink mb-4">
-              Jangan cuma menunggu siap. Mulai bangun aset digitalmu sekarang.
-            </p>
-            <p class="text-sm text-ash leading-relaxed">
-              Semua yang besar selalu dimulai dari satu keputusan kecil—pelan tapi pasti, dengan akses lintas perangkat.
+        <!-- Narrative Essay (Compact) & 3-Column Core Definition -->
+        <div class="pt-7 sm:pt-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start pb-8 sm:pb-10 border-b border-line">
+          <!-- Left Narrative Anchor -->
+          <div class="lg:col-span-4 reveal">
+            <p class="eyebrow mb-2">Nilai Jual Utama clipON</p>
+            <p class="display-tight text-xl sm:text-2xl font-semibold text-ink">
+              Satu wadah untuk mulai jualan, berkarya, &amp; bangun brand sendiri.
             </p>
           </div>
 
-          <!-- Right Narrative & Recessed Principles Grid -->
-          <div class="lg:col-span-8 space-y-8">
-            <div class="reveal space-y-4 text-base sm:text-[1.0625rem] font-normal leading-[1.72] text-ink-soft">
-              <p>
-                Kebanyakan pemula berhenti sebelum mulai karena merasa <em>&ldquo;belum bisa bikin produk sendiri&rdquo;</em> atau <em>&ldquo;bingung mau jualan apa&rdquo;</em>. <strong class="font-semibold text-ink">clipON.</strong> memotong hambatan itu dengan satu ekosistem yang menyatukan dua kebutuhan sekaligus.
-              </p>
-              <p>
-                Pertama, kamu bisa <strong class="font-semibold text-ink">langsung mulai jualan</strong> menggunakan produk digital siap pakai yang sudah dirancang rapi. Kedua, sambil jalan kamu bisa <strong class="font-semibold text-ink">belajar menciptakan produk digital versimu sendiri</strong> dengan bantuan <strong class="font-semibold text-ink">39+ AI Tools Engine Generator</strong>—tanpa harus merakit dari nol.
-              </p>
-              <p>
-                Cukup pilih paket sesuai kebutuhanmu hari ini, checkout instan lewat <strong class="font-semibold text-ink">Lynk.id</strong>, dan langsung akses dari HP, tablet, maupun laptop kapan saja.
-              </p>
+          <!-- Right Compact Narrative & 4 Mini Chips -->
+          <div class="lg:col-span-8 space-y-5 reveal">
+            <p class="text-sm sm:text-base leading-relaxed text-ink-soft">
+              Di <strong class="font-semibold text-ink">clipON.</strong> kamu tidak hanya dapat produk digital siap jual dan <strong class="font-semibold text-ink">39+ AI Tools Engine Generator</strong> untuk bikin produk sendiri—tetapi juga fleksibilitas penuh untuk <strong class="font-semibold text-ink">meng-custom website milikmu</strong>: ganti banner, logo, nama, font, tambah/hapus produk, hingga kelola member langsung dari satu ekosistem.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="rounded-xl border border-line bg-paper-2/60 px-3 py-2.5">
+                <p class="font-mono text-[10px] text-moss font-semibold uppercase tracking-[0.1em]">01 &middot; Reseller</p>
+                <p class="text-xs text-ink-soft mt-0.5">Langsung jualan</p>
+              </div>
+              <div class="rounded-xl border border-line bg-paper-2/60 px-3 py-2.5">
+                <p class="font-mono text-[10px] text-moss font-semibold uppercase tracking-[0.1em]">02 &middot; Creator</p>
+                <p class="text-xs text-ink-soft mt-0.5">39+ AI Tools</p>
+              </div>
+              <div class="rounded-xl border border-line bg-paper-2/60 px-3 py-2.5">
+                <p class="font-mono text-[10px] text-moss font-semibold uppercase tracking-[0.1em]">03 &middot; Brand</p>
+                <p class="text-xs text-ink-soft mt-0.5">Custom Web</p>
+              </div>
+              <div class="rounded-xl border border-line bg-paper-2/60 px-3 py-2.5">
+                <p class="font-mono text-[10px] text-moss font-semibold uppercase tracking-[0.1em]">04 &middot; Akses</p>
+                <p class="text-xs text-ink-soft mt-0.5">Kelola Member</p>
+              </div>
             </div>
+          </div>
+        </div>
 
-            <!-- 4 Principles in Recessed Paper-2 Bento Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="blur-reveal rounded-2xl border border-line bg-paper-2/60 hover:bg-paper-2 transition-colors p-6 sm:p-7">
-                <span class="inline-block font-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full border border-line bg-paper text-ink mb-4">
-                  01 &middot; Langsung Jualan
-                </span>
-                <p class="text-sm leading-relaxed text-ink-soft">
-                  Produk digital siap pakai &amp; terkurasi rapi—kamu bisa langsung fokus promosi tanpa capek riset dari nol.
-                </p>
-              </div>
-              <div class="blur-reveal rounded-2xl border border-line bg-paper-2/60 hover:bg-paper-2 transition-colors p-6 sm:p-7" style="transition-delay: 80ms;">
-                <span class="inline-block font-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full border border-line bg-paper text-ink mb-4">
-                  02 &middot; 39+ AI Tools Engine
-                </span>
-                <p class="text-sm leading-relaxed text-ink-soft">
-                  Bantu pemula belajar &amp; membuat produk digital sendiri: tools, game edukasi, konten, hingga buku digital.
-                </p>
-              </div>
-              <div class="blur-reveal rounded-2xl border border-line bg-paper-2/60 hover:bg-paper-2 transition-colors p-6 sm:p-7" style="transition-delay: 140ms;">
-                <span class="inline-block font-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full border border-line bg-paper text-ink mb-4">
-                  03 &middot; Akses Instan Lynk.id
-                </span>
-                <p class="text-sm leading-relaxed text-ink-soft">
-                  Sekali checkout langsung dapat akses instan di HP, tablet, maupun laptop kapan saja kamu butuh.
-                </p>
-              </div>
-              <div class="blur-reveal rounded-2xl border border-line bg-paper-2/60 hover:bg-paper-2 transition-colors p-6 sm:p-7" style="transition-delay: 200ms;">
-                <span class="inline-block font-mono text-[11px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full border border-line bg-paper text-ink mb-4">
-                  04 &middot; Ramah Pemula
-                </span>
-                <p class="text-sm leading-relaxed text-ink-soft">
-                  Tidak perlu jago coding atau desain—cocok untuk pemula, kreator, pendidik, hingga pebisnis digital.
-                </p>
-              </div>
+        <!-- 3 Columns Side-by-Side: Apa Itu Produk Digital? (Compact & General) -->
+        <div class="pt-7 sm:pt-9 reveal">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+            <p class="eyebrow font-bold text-ink">Singkatnya &mdash; Apa Itu Produk Digital?</p>
+            <span class="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-ink">3 Hal Dasar</span>
+          </div>
+          <div class="grid grid-cols-3 border-t border-b border-ink/15 divide-x divide-line">
+            <div class="py-4 pr-2.5 sm:py-5 sm:pr-6">
+              <span class="font-condensed text-2xl sm:text-3xl leading-none text-moss">01</span>
+              <h3 class="text-[11px] sm:text-base font-bold text-ink mt-1.5 leading-snug">Tanpa Stok &amp; Ongkir</h3>
+              <p class="text-[10px] sm:text-xs text-ink-soft leading-relaxed mt-1">
+                Berbentuk file, aplikasi, video, atau tools yang dikirim &amp; diakses secara online lintas perangkat.
+              </p>
             </div>
+            <div class="py-4 px-2.5 sm:py-5 sm:px-6">
+              <span class="font-condensed text-2xl sm:text-3xl leading-none text-moss">02</span>
+              <h3 class="text-[11px] sm:text-base font-bold text-ink mt-1.5 leading-snug">Bikin Sekali, Jual Lagi</h3>
+              <p class="text-[10px] sm:text-xs text-ink-soft leading-relaxed mt-1">
+                Aset digital tidak habis terpakai—bisa dijual berulang kali ke banyak pembeli kapan saja.
+              </p>
+            </div>
+            <div class="py-4 pl-2.5 sm:py-5 sm:pl-6">
+              <span class="font-condensed text-2xl sm:text-3xl leading-none text-moss">03</span>
+              <h3 class="text-[11px] sm:text-base font-bold text-ink mt-1.5 leading-snug">Modal Kecil, Fleksibel</h3>
+              <p class="text-[10px] sm:text-xs text-ink-soft leading-relaxed mt-1">
+                Cocok untuk pemula karena bisa dijalankan dari mana saja dengan potensi margin hingga 100%.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-3.5">
+            <a
+              href="https://drive.google.com/drive/folders/1Nbu5ZlZtddHrUdyCy91X9HOITN-_lcQg"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-label="Ambil"
+              class="btn-clipon group flex sm:inline-flex items-center justify-between gap-4 w-full sm:w-auto sm:min-w-[260px] h-10 px-4 pr-1.5 rounded-full bg-ink text-sage font-semibold text-xs tracking-[0.02em] border border-ink/90 shadow-[0_8px_20px_-14px_rgba(11,31,27,0.55)]"
+            >
+              <span class="inline-flex items-center gap-2">
+                <span class="size-1.5 rounded-full bg-sage animate-pulse"></span>
+                <span>Ambil Bahan</span>
+              </span>
+              <span class="btn-clipon-arrow size-7 rounded-full bg-sage text-ink flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                </svg>
+              </span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =======================================================
-         SECTION C2 — 3 JALUR MULAI BISNIS DIGITAL (SEAMLESS INTERACTIVE)
+         SECTION C2 — 3 JALUR MULAI BISNIS DIGITAL (COMPACT 3-COL SIDE-BY-SIDE)
          Cardless editorial hairline matrix on paper-grid-bg
          ======================================================= -->
-    <section id="jalur" class="perf-section py-12 sm:py-16 lg:py-20 bg-paper paper-grid-bg text-ink border-t border-line">
+    <section id="jalur" class="perf-section pt-7 sm:pt-9 pb-9 sm:pb-11 bg-paper paper-grid-bg text-ink border-t border-line">
       <div class="max-w-7xl mx-auto px-5 sm:px-10">
-        <!-- Editorial Header Row -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-8 sm:mb-10">
-          <div class="lg:col-span-7">
-            <p class="eyebrow mb-3">02 &mdash; Kenali Sebelum Memilih</p>
+        <!-- Compact Header + Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5 sm:mb-6">
+          <div>
+            <p class="eyebrow mb-2">02 &mdash; Kenali Sebelum Memilih</p>
             <h2
-              class="word-reveal font-condensed-statement text-[clamp(2.65rem,6.5vw,4.75rem)] text-ink"
+              class="word-reveal font-condensed-statement text-[clamp(2.25rem,5.5vw,3.75rem)] text-ink"
               data-word-reveal
             >
-              3 Jalur Mulai di Bisnis <span class="inline box-decoration-clone rounded-md bg-mint-soft px-2.5 py-0.5 text-ink">Digital.</span>
+              3 Jalur Mulai di Bisnis <span class="inline box-decoration-clone rounded-md bg-mint-soft px-2 py-0.5 text-ink">Digital.</span>
             </h2>
           </div>
-          <div class="lg:col-span-5 reveal">
-            <p class="text-sm sm:text-base text-ink-soft leading-relaxed">
-              Pilih atau klik salah satu jalur di bawah untuk membandingkan kelebihan, kekurangan, dan kecocokannya dengan tujuanmu.
-            </p>
+
+          <!-- Interactive Segmented Filter Bar -->
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Pilih jalur bisnis digital">
+            <button type="button" role="tab" data-jalur-select="all" aria-selected="true" class="jalur-tab is-active">
+              <span>Semua</span>
+            </button>
+            <button type="button" role="tab" data-jalur-select="1" aria-selected="false" class="jalur-tab">
+              <span>01</span>
+            </button>
+            <button type="button" role="tab" data-jalur-select="2" aria-selected="false" class="jalur-tab">
+              <span>02</span>
+            </button>
+            <button type="button" role="tab" data-jalur-select="3" aria-selected="false" class="jalur-tab">
+              <span>03</span>
+            </button>
+            <button type="button" role="tab" data-jalur-select="combo" aria-selected="false" class="jalur-tab jalur-tab-combo">
+              <span class="size-1.5 rounded-full bg-current"></span>
+              <span>clipON 1+3</span>
+            </button>
           </div>
         </div>
 
-        <!-- Interactive Segmented Filter Bar (No Heavy Card Wrapper) -->
-        <div class="reveal flex flex-wrap items-center gap-2 pb-6 sm:pb-7 border-b border-ink/20" role="tablist" aria-label="Pilih jalur bisnis digital">
-          <button type="button" role="tab" data-jalur-select="all" aria-selected="true" class="jalur-tab is-active">
-            <span>Semua Jalur</span>
-          </button>
-          <button type="button" role="tab" data-jalur-select="1" aria-selected="false" class="jalur-tab">
-            <span class="font-mono text-[10px] opacity-70">01</span>
-            <span>Buat Sendiri</span>
-          </button>
-          <button type="button" role="tab" data-jalur-select="2" aria-selected="false" class="jalur-tab">
-            <span class="font-mono text-[10px] opacity-70">02</span>
-            <span>Jadi Affiliate</span>
-          </button>
-          <button type="button" role="tab" data-jalur-select="3" aria-selected="false" class="jalur-tab">
-            <span class="font-mono text-[10px] opacity-70">03</span>
-            <span>Jadi Reseller</span>
-          </button>
-          <button type="button" role="tab" data-jalur-select="combo" aria-selected="false" class="jalur-tab jalur-tab-combo sm:ml-auto">
-            <span class="size-1.5 rounded-full bg-current"></span>
-            <span>Gabungan clipON (1 + 3)</span>
-          </button>
-        </div>
-
-        <!-- Seamless Cardless 3-Column Hairline Matrix -->
-        <div id="jalur-matrix" data-selected="all" class="grid grid-cols-1 lg:grid-cols-3 border-b border-ink/20 divide-y lg:divide-y-0 lg:divide-x divide-line">
-          <!-- JALUR 01: BUAT SENDIRI -->
+        <!-- Seamless Side-by-Side 3-Column Row (Always 3 Columns Horizontally) -->
+        <div id="jalur-matrix" data-selected="all" class="grid grid-cols-3 border-t border-b border-ink/20 divide-x divide-line">
+          <!-- JALUR 01 -->
           <div
-            class="jalur-col relative py-7 sm:py-9 lg:pr-8 cursor-pointer flex flex-col justify-between"
+            class="jalur-col relative py-5 pr-2 sm:py-6 sm:pr-5 lg:pr-7 cursor-pointer flex flex-col justify-between"
             data-jalur-col="1"
             tabindex="0"
             role="button"
@@ -1115,69 +1292,41 @@
           >
             <div class="jalur-top-bar" aria-hidden="true"></div>
             <div>
-              <div class="flex items-start justify-between gap-3 mb-6">
-                <div class="flex items-baseline gap-3">
-                  <span class="font-condensed text-5xl leading-none text-ink/90 tracking-tight">01</span>
-                  <div>
-                    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ash mb-0.5">Jalur Creator</p>
-                    <h3 class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-ink leading-tight">Buat Sendiri</h3>
-                  </div>
+              <div class="flex flex-wrap items-baseline justify-between gap-1 mb-3 sm:mb-4">
+                <div class="flex items-baseline gap-1.5 sm:gap-2.5">
+                  <span class="font-condensed text-2xl sm:text-4xl leading-none text-ink/90">01</span>
+                  <h3 class="text-[11px] sm:text-lg lg:text-xl font-bold tracking-[-0.02em] text-ink leading-tight">Buat Sendiri</h3>
                 </div>
-                <span class="jalur-badge font-mono text-[10px] uppercase tracking-[0.1em] text-ink-soft border-b border-line pb-0.5">Mandiri</span>
+                <span class="hidden sm:inline font-mono text-[9px] uppercase tracking-[0.1em] text-ash">Creator</span>
               </div>
 
-              <div class="mb-6">
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-moss font-semibold mb-3 flex items-center gap-2">
-                  <span class="w-4 h-px bg-moss/60"></span> Kelebihan
-                </p>
-                <ul class="space-y-2.5 text-sm text-ink-soft">
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-moss font-bold leading-5 shrink-0">&#10003;</span>
-                    <span>Bisa mulai dari Rp 0</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-moss font-bold leading-5 shrink-0">&#10003;</span>
-                    <span>Bisa tentuin harga sendiri</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-moss font-bold leading-5 shrink-0">&#10003;</span>
-                    <span>Bebas pilih topik</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-moss font-bold leading-5 shrink-0">&#10003;</span>
-                    <span>Keuntungan 100%</span>
-                  </li>
+              <div class="mb-3">
+                <p class="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.1em] text-moss font-semibold mb-1.5">Kelebihan</p>
+                <ul class="space-y-1 sm:space-y-1.5 text-[9.5px] sm:text-xs lg:text-[13px] text-ink-soft leading-snug">
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-moss font-bold shrink-0">&#10003;</span><span>Mulai dari Rp 0</span></li>
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-moss font-bold shrink-0">&#10003;</span><span>Bebas tentuin harga &amp; topik</span></li>
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-moss font-bold shrink-0">&#10003;</span><span>Keuntungan 100%</span></li>
                 </ul>
               </div>
 
-              <div class="mb-7">
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9B3B3B] font-semibold mb-3 flex items-center gap-2">
-                  <span class="w-4 h-px bg-[#9B3B3B]/50"></span> Kekurangan
-                </p>
-                <ul class="space-y-2.5 text-sm text-ink-soft">
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-[#9B3B3B] font-bold leading-5 shrink-0">&minus;</span>
-                    <span>Butuh waktu lama untuk belajar bikin produk</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-[#9B3B3B] font-bold leading-5 shrink-0">&minus;</span>
-                    <span>Perlu riset pasar, perlu mikirin ide</span>
-                  </li>
+              <div class="mb-3">
+                <p class="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.1em] text-[#9B3B3B] font-semibold mb-1.5">Kekurangan</p>
+                <ul class="space-y-1 sm:space-y-1.5 text-[9.5px] sm:text-xs lg:text-[13px] text-ink-soft leading-snug">
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-[#9B3B3B] font-bold shrink-0">&minus;</span><span>Butuh waktu belajar lama</span></li>
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-[#9B3B3B] font-bold shrink-0">&minus;</span><span>Perlu riset &amp; cari ide</span></li>
                 </ul>
               </div>
             </div>
 
-            <div class="pt-4 border-t border-dashed border-line flex items-center justify-between gap-3">
-              <p class="text-xs text-ink-soft leading-relaxed">
-                Cocok buat kamu yang memiliki banyak waktu luang.
-              </p>
-              <span class="jalur-indicator font-mono text-[10px] uppercase tracking-[0.12em] text-moss shrink-0 opacity-0 transition-opacity">Aktif &bull;</span>
+            <div class="pt-2.5 border-t border-dashed border-line flex items-center justify-between gap-1">
+              <p class="text-[9px] sm:text-[11px] text-ink-soft leading-snug">Cocok yang punya banyak waktu luang.</p>
+              <span class="jalur-indicator hidden sm:inline font-mono text-[9px] uppercase text-moss opacity-0 transition-opacity shrink-0">Aktif &bull;</span>
             </div>
           </div>
 
-          <!-- JALUR 02: JADI AFFILIATE -->
+          <!-- JALUR 02 -->
           <div
-            class="jalur-col relative py-7 sm:py-9 lg:px-8 cursor-pointer flex flex-col justify-between"
+            class="jalur-col relative py-5 px-2 sm:py-6 sm:px-5 lg:px-7 cursor-pointer flex flex-col justify-between"
             data-jalur-col="2"
             tabindex="0"
             role="button"
@@ -1185,57 +1334,39 @@
           >
             <div class="jalur-top-bar" aria-hidden="true"></div>
             <div>
-              <div class="flex items-start justify-between gap-3 mb-6">
-                <div class="flex items-baseline gap-3">
-                  <span class="font-condensed text-5xl leading-none text-ink/90 tracking-tight">02</span>
-                  <div>
-                    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ash mb-0.5">Jalur Komisi</p>
-                    <h3 class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-ink leading-tight">Jadi Affiliate</h3>
-                  </div>
+              <div class="flex flex-wrap items-baseline justify-between gap-1 mb-3 sm:mb-4">
+                <div class="flex items-baseline gap-1.5 sm:gap-2.5">
+                  <span class="font-condensed text-2xl sm:text-4xl leading-none text-ink/90">02</span>
+                  <h3 class="text-[11px] sm:text-lg lg:text-xl font-bold tracking-[-0.02em] text-ink leading-tight">Jadi Affiliate</h3>
                 </div>
-                <span class="jalur-badge font-mono text-[10px] uppercase tracking-[0.1em] text-ink-soft border-b border-line pb-0.5">Komisi</span>
+                <span class="hidden sm:inline font-mono text-[9px] uppercase tracking-[0.1em] text-ash">Komisi</span>
               </div>
 
-              <div class="mb-6">
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-moss font-semibold mb-3 flex items-center gap-2">
-                  <span class="w-4 h-px bg-moss/60"></span> Kelebihan
-                </p>
-                <ul class="space-y-2.5 text-sm text-ink-soft">
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-moss font-bold leading-5 shrink-0">&#10003;</span>
-                    <span>Tidak perlu bikin produk</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-moss font-bold leading-5 shrink-0">&#10003;</span>
-                    <span>Tinggal jualin produk orang lain</span>
-                  </li>
+              <div class="mb-3">
+                <p class="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.1em] text-moss font-semibold mb-1.5">Kelebihan</p>
+                <ul class="space-y-1 sm:space-y-1.5 text-[9.5px] sm:text-xs lg:text-[13px] text-ink-soft leading-snug">
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-moss font-bold shrink-0">&#10003;</span><span>Tidak perlu bikin produk</span></li>
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-moss font-bold shrink-0">&#10003;</span><span>Tinggal jualin produk orang</span></li>
                 </ul>
               </div>
 
-              <div class="mb-7">
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9B3B3B] font-semibold mb-3 flex items-center gap-2">
-                  <span class="w-4 h-px bg-[#9B3B3B]/50"></span> Kekurangan
-                </p>
-                <ul class="space-y-2.5 text-sm text-ink-soft">
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-[#9B3B3B] font-bold leading-5 shrink-0">&minus;</span>
-                    <span>Kamu hanya akan mendapatkan komisi dari penjualan.</span>
-                  </li>
+              <div class="mb-3">
+                <p class="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.1em] text-[#9B3B3B] font-semibold mb-1.5">Kekurangan</p>
+                <ul class="space-y-1 sm:space-y-1.5 text-[9.5px] sm:text-xs lg:text-[13px] text-ink-soft leading-snug">
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-[#9B3B3B] font-bold shrink-0">&minus;</span><span>Hanya dapat komisi penjualan</span></li>
                 </ul>
               </div>
             </div>
 
-            <div class="pt-4 border-t border-dashed border-line flex items-center justify-between gap-3">
-              <p class="text-xs text-ink-soft leading-relaxed">
-                Cocok buat kamu yang mau fokus ke penjualan dengan sistem komisi.
-              </p>
-              <span class="jalur-indicator font-mono text-[10px] uppercase tracking-[0.12em] text-moss shrink-0 opacity-0 transition-opacity">Aktif &bull;</span>
+            <div class="pt-2.5 border-t border-dashed border-line flex items-center justify-between gap-1">
+              <p class="text-[9px] sm:text-[11px] text-ink-soft leading-snug">Cocok yang fokus sistem komisi.</p>
+              <span class="jalur-indicator hidden sm:inline font-mono text-[9px] uppercase text-moss opacity-0 transition-opacity shrink-0">Aktif &bull;</span>
             </div>
           </div>
 
-          <!-- JALUR 03: JADI RESELLER -->
+          <!-- JALUR 03 -->
           <div
-            class="jalur-col relative py-7 sm:py-9 lg:pl-8 cursor-pointer flex flex-col justify-between"
+            class="jalur-col relative py-5 pl-2 sm:py-6 sm:pl-5 lg:pl-7 cursor-pointer flex flex-col justify-between"
             data-jalur-col="3"
             tabindex="0"
             role="button"
@@ -1243,218 +1374,79 @@
           >
             <div class="jalur-top-bar" aria-hidden="true"></div>
             <div>
-              <div class="flex items-start justify-between gap-3 mb-6">
-                <div class="flex items-baseline gap-3">
-                  <span class="font-condensed text-5xl leading-none text-moss tracking-tight">03</span>
-                  <div>
-                    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-moss font-semibold mb-0.5">Jalur Praktis</p>
-                    <h3 class="text-xl sm:text-2xl font-bold tracking-[-0.025em] text-ink leading-tight">Jadi Reseller</h3>
-                  </div>
+              <div class="flex flex-wrap items-baseline justify-between gap-1 mb-3 sm:mb-4">
+                <div class="flex items-baseline gap-1.5 sm:gap-2.5">
+                  <span class="font-condensed text-2xl sm:text-4xl leading-none text-moss">03</span>
+                  <h3 class="text-[11px] sm:text-lg lg:text-xl font-bold tracking-[-0.02em] text-ink leading-tight">Jadi Reseller</h3>
                 </div>
-                <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-ink bg-mint-soft px-2.5 py-0.5 rounded-full">100% Cuan</span>
+                <span class="hidden sm:inline font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-ink bg-mint-soft px-2 py-0.5 rounded-full">100% Cuan</span>
               </div>
 
-              <div class="mb-6">
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-moss font-semibold mb-3 flex items-center gap-2">
-                  <span class="w-4 h-px bg-moss/60"></span> Kelebihan
-                </p>
-                <ul class="space-y-2.5 text-sm text-ink-soft">
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-moss font-bold leading-5 shrink-0">&#10003;</span>
-                    <span>Tidak perlu capek bikin produk sendiri dari nol</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-moss font-bold leading-5 shrink-0">&#10003;</span>
-                    <span>Produk sudah disiapin, dan kamu diajarin dari nol sampai bisa jualan</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-moss font-bold leading-5 shrink-0">&#10003;</span>
-                    <span>Kamu bisa menentukan harga sendiri</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-moss font-bold leading-5 shrink-0">&#10003;</span>
-                    <span>Kamu mendapatkan keuntungan <strong class="font-semibold text-ink">100%</strong> dari penjualan</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-moss font-bold leading-5 shrink-0">&#10003;</span>
-                    <span>Tidak perlu riset pasar karena produk sudah terbukti laku</span>
-                  </li>
+              <div class="mb-3">
+                <p class="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.1em] text-moss font-semibold mb-1.5">Kelebihan</p>
+                <ul class="space-y-1 sm:space-y-1.5 text-[9.5px] sm:text-xs lg:text-[13px] text-ink-soft leading-snug">
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-moss font-bold shrink-0">&#10003;</span><span>Produk siap &amp; terbukti laku</span></li>
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-moss font-bold shrink-0">&#10003;</span><span>Diajarin dari nol sampai jualan</span></li>
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-moss font-bold shrink-0">&#10003;</span><span>Bebas harga, untung <strong class="text-ink">100%</strong></span></li>
                 </ul>
               </div>
 
-              <div class="mb-7">
-                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9B3B3B] font-semibold mb-3 flex items-center gap-2">
-                  <span class="w-4 h-px bg-[#9B3B3B]/50"></span> Kekurangan
-                </p>
-                <ul class="space-y-2.5 text-sm text-ink-soft">
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-[#9B3B3B] font-bold leading-5 shrink-0">&minus;</span>
-                    <span>Perlu modal (tapi modalnya sangat kecil).</span>
-                  </li>
+              <div class="mb-3">
+                <p class="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.1em] text-[#9B3B3B] font-semibold mb-1.5">Kekurangan</p>
+                <ul class="space-y-1 sm:space-y-1.5 text-[9.5px] sm:text-xs lg:text-[13px] text-ink-soft leading-snug">
+                  <li class="flex items-start gap-1 sm:gap-2"><span class="text-[#9B3B3B] font-bold shrink-0">&minus;</span><span>Perlu modal (sangat kecil)</span></li>
                 </ul>
               </div>
             </div>
 
-            <div class="pt-4 border-t border-dashed border-moss/40 flex items-center justify-between gap-3">
-              <p class="text-xs font-semibold text-ink leading-relaxed">
-                Paling cocok untuk kamu yang mau mulai tanpa ribet.
-              </p>
-              <span class="jalur-indicator font-mono text-[10px] uppercase tracking-[0.12em] text-moss shrink-0 opacity-0 transition-opacity">Aktif &bull;</span>
+            <div class="pt-2.5 border-t border-dashed border-moss/40 flex items-center justify-between gap-1">
+              <p class="text-[9px] sm:text-[11px] font-semibold text-ink leading-snug">Paling cocok mulai tanpa ribet.</p>
+              <span class="jalur-indicator hidden sm:inline font-mono text-[9px] uppercase text-moss opacity-0 transition-opacity shrink-0">Aktif &bull;</span>
             </div>
           </div>
         </div>
 
-        <!-- Live Interactive Editorial Verdict Strip (Seamless on paper-grid-bg, No Card Box) -->
+        <!-- Compact Live Verdict Strip -->
         <div
           id="jalur-insight"
-          class="py-7 sm:py-9 border-b border-ink/20 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center transition-opacity duration-300"
+          class="py-5 sm:py-6 border-b border-ink/20 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center transition-opacity duration-300"
           aria-live="polite"
         >
           <div class="lg:col-span-8">
-            <div class="flex flex-wrap items-center gap-2.5 mb-2.5">
-              <span id="jalur-insight-tag" class="font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-ink text-sage font-semibold">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="jalur-insight-tag" class="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-ink text-sage font-semibold">
                 Keunggulan Ganda clipON
               </span>
-              <span id="jalur-insight-meta" class="font-mono text-[10px] uppercase tracking-[0.12em] text-ash">
-                Jalur 01 + Jalur 03 dalam satu ekosistem
+              <span id="jalur-insight-meta" class="font-mono text-[10px] uppercase tracking-[0.1em] text-ash">
+                Jalur 01 + Jalur 03 + Custom Website Sendiri
               </span>
             </div>
-            <h3 id="jalur-insight-title" class="display-tight text-2xl sm:text-3xl font-bold text-ink mb-2">
+            <h3 id="jalur-insight-title" class="display-tight text-lg sm:text-2xl font-bold text-ink mb-1">
               Di clipON, kamu tidak perlu pilih salah satu.
             </h3>
-            <p id="jalur-insight-desc" class="text-sm sm:text-base text-ink-soft leading-relaxed max-w-2xl">
-              Sekali mulai, pemula langsung dapat dua jalur sekaligus: <strong class="font-semibold text-ink">langsung jualan produk siap pakai (Reseller)</strong> dan <strong class="font-semibold text-ink">belajar bikin produk digital sendiri dengan 39+ AI Tools Engine (Creator)</strong>.
+            <p id="jalur-insight-desc" class="text-xs sm:text-sm text-ink-soft leading-relaxed max-w-2xl">
+              Sekali mulai, kamu langsung dapat <strong class="font-semibold text-ink">produk siap jual (Reseller)</strong>, <strong class="font-semibold text-ink">39+ AI Tools (Creator)</strong>, sekaligus <strong class="font-semibold text-ink">website fleksibel yang bisa di-custom</strong> untuk membesarkan brand sendiri.
             </p>
           </div>
-          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5">
+          <div class="lg:col-span-4 flex lg:justify-end">
             <a
               id="jalur-insight-cta"
               href="#projects"
               data-cursor-label="Pilih"
-              class="group inline-flex items-center justify-between sm:justify-center gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-ink text-sage font-semibold text-sm hover:bg-moss hover:text-paper transition-colors"
+              class="btn-clipon group flex sm:inline-flex items-center justify-between gap-4 w-full sm:w-auto sm:min-w-[260px] h-10 px-4 pr-1.5 rounded-full bg-ink text-sage font-semibold text-xs tracking-[0.02em] border border-ink/90 shadow-[0_8px_20px_-14px_rgba(11,31,27,0.55)]"
             >
               <span id="jalur-insight-cta-text">Lihat Paket Sesuai Kebutuhan</span>
-              <span class="arrow-circle size-8 rounded-full bg-sage text-ink flex items-center justify-center shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <span class="btn-clipon-arrow size-7 rounded-full bg-sage text-ink flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
                 </svg>
               </span>
             </a>
-            <span class="font-mono text-[10px] text-ash text-center lg:text-right">
-              Klik tab di atas untuk melihat perbandingan cepat
-            </span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =======================================================
-         SECTION D — EKOSISTEM CLIPON (BENTO + DRAFTING DIVIDER)
-         ======================================================= -->
-    <section id="what-i-build" class="perf-section pt-6 pb-12 sm:pb-16 bg-paper paper-grid-bg text-ink">
-      <div class="max-w-7xl mx-auto px-5 sm:px-10">
-        <!-- Section Heading with Word-Clip Reveal -->
-        <div class="mb-8 sm:mb-10 max-w-4xl">
-          <p class="eyebrow mb-4">03 &mdash; Ekosistem clipON</p>
-          <h2
-            class="word-reveal display-tight text-[clamp(2.4rem,6.5vw,5.25rem)] font-semibold text-ink"
-            data-word-reveal
-          >
-            Tiga pilar utama di ekosistem clipON.
-          </h2>
-        </div>
-
-        <!-- Bento Grid Layout -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          <!-- Pillar 01 (Span 2 on Desktop) -->
-          <article class="blur-reveal lg:col-span-2 rounded-2xl border border-line bg-paper-2/60 hover:bg-paper-2 transition-colors p-6 sm:p-8 flex flex-col justify-between gap-8 group">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <div class="flex items-center gap-2.5">
-                <div class="size-11 rounded-xl bg-ink text-sage flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
-                  </svg>
-                </div>
-                <span class="font-mono text-xs text-ash">01</span>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-full border border-line bg-paper text-xs text-ink-soft">Web App Portal</span>
-                <span class="px-3 py-1 rounded-full border border-line bg-paper text-xs text-ink-soft">39+ AI Engine</span>
-                <span class="px-3 py-1 rounded-full border border-line bg-paper text-xs text-ink-soft">Multi Device</span>
-              </div>
-            </div>
-
-            <div>
-              <h3 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink mb-2">
-                Portal Web App &amp; AI Engine Generator
-              </h3>
-              <p class="text-sm sm:text-base font-normal leading-relaxed text-ink-soft max-w-xl">
-                Satu portal untuk mengakses berbagai produk digital plus 39+ AI Engine siap pakai untuk menciptakan tools, game, konten, hingga buku digitalmu sendiri.
-              </p>
-            </div>
-          </article>
-
-          <!-- Pillar 02 -->
-          <article class="blur-reveal rounded-2xl border border-line bg-paper-2/60 hover:bg-paper-2 transition-colors p-6 sm:p-8 flex flex-col justify-between gap-8 group" style="transition-delay: 90ms;">
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex items-center gap-2.5">
-                <div class="size-11 rounded-xl bg-ink text-sage flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-                  </svg>
-                </div>
-                <span class="font-mono text-xs text-ash">02</span>
-              </div>
-              <span class="px-3 py-1 rounded-full border border-line bg-paper text-xs text-ink-soft">Spesial Deal</span>
-            </div>
-
-            <div>
-              <h3 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink mb-2">
-                Media Edukasi &amp; Eduverse
-              </h3>
-              <p class="text-sm sm:text-base font-normal leading-relaxed text-ink-soft">
-                Media belajar anak siap cetak dan platform Eduverse interaktif yang seru untuk anak usia dini sampai sekolah dasar.
-              </p>
-            </div>
-          </article>
-
-          <!-- Pillar 03 (Consistent Top-Header + Full-Width Description Below) -->
-          <article class="blur-reveal md:col-span-2 lg:col-span-3 rounded-2xl border border-line bg-paper-2/60 hover:bg-paper-2 transition-colors p-6 sm:p-8 flex flex-col justify-between gap-6 group" style="transition-delay: 160ms;">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-              <div class="flex items-center gap-2.5">
-                <div class="size-11 rounded-xl bg-ink text-sage flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
-                  </svg>
-                </div>
-                <span class="font-mono text-xs text-ash">03</span>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 rounded-full border border-line bg-paper text-xs text-ink-soft">Auto Script</span>
-                <span class="px-3 py-1 rounded-full border border-line bg-paper text-xs text-ink-soft">AI Voiceover</span>
-                <span class="px-3 py-1 rounded-full border border-line bg-paper text-xs text-ink-soft">Export MP4</span>
-              </div>
-            </div>
-
-            <div>
-              <h3 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-ink mb-2">
-                Tools AI Video Otomatis (Satset Motion)
-              </h3>
-              <p class="text-sm sm:text-base font-normal leading-relaxed text-ink-soft max-w-3xl">
-                Buat video animasi vertikal siap upload tanpa skill edit &amp; tanpa atur timeline—cukup tulis satu topik, naskah, narator, musik, subtitle hingga export MP4 otomatis jadi.
-              </p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Drafting-Inspired Divider with Anchor Handles -->
-        <div class="relative mt-12 sm:mt-16 flex items-center" aria-hidden="true">
-          <span class="size-3.5 bg-paper border-2 border-ink shrink-0"></span>
-          <div class="w-full border-b-2 border-line"></div>
-          <span class="size-3.5 bg-paper border-2 border-ink shrink-0"></span>
-        </div>
-      </div>
-    </section>
 
     <!-- =======================================================
          SECTION E — KATALOG PRODUK DIGITAL (ELEVATED WHITE CARDS)
@@ -1463,7 +1455,7 @@
       <div class="max-w-7xl mx-auto px-5 sm:px-10">
         <!-- Centered Reference Heading -->
         <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-          <p class="eyebrow mb-3">04 &mdash; Katalog Produk clipON</p>
+          <p class="eyebrow mb-3">03 &mdash; Katalog Produk clipON</p>
           <h2
             class="word-reveal display-tight text-[clamp(2.25rem,5.5vw,3.5rem)] font-semibold text-ink mb-4"
             data-word-reveal
@@ -1981,7 +1973,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <!-- Left: Editorial Callout -->
           <div class="lg:col-span-7 reveal">
-            <p class="eyebrow mb-4">05 &mdash; Langkah Kecil Dimulai Hari Ini</p>
+            <p class="eyebrow mb-4">04 &mdash; Langkah Kecil Dimulai Hari Ini</p>
             <h2
               class="word-reveal display-tight text-[clamp(2.5rem,6vw,4.5rem)] font-semibold text-ink mb-6"
               data-word-reveal
@@ -2085,7 +2077,7 @@
             <ul class="space-y-2.5 text-sm text-paper/80">
               <li><a href="#top" class="editorial-link hover:text-sage">Beranda</a></li>
               <li><a href="#about" class="editorial-link hover:text-sage">Tentang clipON</a></li>
-              <li><a href="#what-i-build" class="editorial-link hover:text-sage">Ekosistem</a></li>
+              <li><a href="#jalur" class="editorial-link hover:text-sage">3 Jalur</a></li>
               <li><a href="#projects" class="editorial-link hover:text-sage">Katalog Produk</a></li>
               <li><a href="#collaborate" class="editorial-link hover:text-sage">Kontak</a></li>
             </ul>
@@ -2116,6 +2108,12 @@
               <li>
                 <a href="https://youtube.com/@cliverseone?si=JTLJ9_VUX68tnUFE" target="_blank" rel="noopener noreferrer" class="editorial-link hover:text-sage">
                   <span>YouTube</span>
+                  <span aria-hidden="true" class="text-xs opacity-60">&nearr;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://lynk.id/" target="_blank" rel="noopener noreferrer" class="editorial-link hover:text-sage">
+                  <span>Lynk.id</span>
                   <span aria-hidden="true" class="text-xs opacity-60">&nearr;</span>
                 </a>
               </li>
@@ -2886,7 +2884,7 @@
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isDesktop = () => window.innerWidth >= 1024;
 
-      const trackedSections = ['top', 'about', 'what-i-build', 'projects', 'collaborate']
+      const trackedSections = ['top', 'about', 'jalur', 'projects', 'collaborate']
         .map((id) => ({ id, el: document.getElementById(id) }))
         .filter((item) => item.el);
 
@@ -3285,6 +3283,292 @@
       });
     }
 
+
+    // =========================================================
+    // INTERACTIVE BRAND & WEBSITE CUSTOMIZER PREVIEW
+    // =========================================================
+    function initBrandCustomizer() {
+      const modeBtns = Array.from(document.querySelectorAll('[data-brand-mode]'));
+      if (!modeBtns.length) return;
+
+      const banner = document.getElementById('brand-preview-banner');
+      const logo = document.getElementById('brand-preview-logo');
+      const nameEl = document.getElementById('brand-preview-name');
+      const urlEl = document.getElementById('brand-preview-url');
+      const headline = document.getElementById('brand-preview-headline');
+      const sub = document.getElementById('brand-preview-sub');
+      const status = document.getElementById('brand-preview-status');
+      const prodView = document.getElementById('brand-preview-products-view');
+      const memView = document.getElementById('brand-preview-members-view');
+      const extraProd = document.getElementById('brand-preview-extra-product');
+      const cycleBtn = document.getElementById('brand-cycle-btn');
+
+      const THEMES = [
+        { bg: '#0B1F1B', fg: '#F3F6F3', logoBg: '#9EC5AB', logoFg: '#0B1F1B', label: 'Forest Sage' },
+        { bg: '#1D3557', fg: '#F1FAEE', logoBg: '#A8DADC', logoFg: '#1D3557', label: 'Midnight Ocean' },
+        { bg: '#3A2E25', fg: '#FBF7F2', logoBg: '#E6C29F', logoFg: '#3A2E25', label: 'Warm Espresso' },
+      ];
+      const IDENTITIES = [
+        { initials: 'BK', name: 'BrandKamu.', url: 'brandkamu.id' },
+        { initials: 'KD', name: 'KaryaDigital.', url: 'karyadigital.id' },
+        { initials: 'NS', name: 'NusaStudio.', url: 'nusastudio.id' },
+      ];
+      const FONTS = [
+        { cls: 'font-display tracking-[-0.02em]', label: 'Instrument Sans (Modern)' },
+        { cls: 'font-condensed tracking-[0.03em] uppercase text-2xl sm:text-3xl', label: 'Bebas Neue (Tegas)' },
+        { cls: 'font-mono tracking-[-0.03em] text-lg sm:text-xl', label: 'Geist Mono (Editorial)' },
+      ];
+
+      let activeMode = 'banner';
+      let themeIdx = 0;
+      let idIdx = 0;
+      let fontIdx = 0;
+      let showExtraProd = true;
+
+      function render() {
+        const t = THEMES[themeIdx];
+        const id = IDENTITIES[idIdx];
+        const fn = FONTS[fontIdx];
+
+        if (banner) {
+          banner.style.backgroundColor = t.bg;
+          banner.style.color = t.fg;
+        }
+        if (logo) {
+          logo.textContent = id.initials;
+          logo.style.backgroundColor = t.logoBg;
+          logo.style.color = t.logoFg;
+        }
+        if (nameEl) nameEl.textContent = id.name;
+        if (urlEl) urlEl.textContent = id.url;
+        if (headline) {
+          headline.className = 'leading-tight mb-1.5 transition-all duration-300 ' + fn.cls;
+          if (!headline.className.includes('text-')) {
+            headline.classList.add('text-xl', 'sm:text-2xl', 'font-bold');
+          }
+        }
+
+        if (prodView && memView) {
+          const isMembers = activeMode === 'members';
+          prodView.classList.toggle('hidden', isMembers);
+          memView.classList.toggle('hidden', !isMembers);
+        }
+        if (extraProd) {
+          extraProd.style.opacity = showExtraProd ? '1' : '0.35';
+          extraProd.querySelector('p').textContent = showExtraProd ? 'Produk Barumu' : 'Slot Kosong';
+        }
+
+        const copy = {
+          banner: {
+            sub: 'Tema aktif: ' + t.label + '. Ganti banner & palet warna instan.',
+            status: 'Banner & warna aktif: ' + t.label,
+          },
+          identity: {
+            sub: 'Logo "' + id.initials + '" & nama "' + id.name + '" tampil sebagai identitas utamamu.',
+            status: 'Identitas brand: ' + id.name + ' (' + id.url + ')',
+          },
+          font: {
+            sub: 'Tipografi berubah ke ' + fn.label + ' tanpa edit kode.',
+            status: 'Font aktif: ' + fn.label,
+          },
+          products: {
+            sub: 'Bebas tambah, ubah urutan, atau hapus produk sesuai stok digitalmu.',
+            status: showExtraProd ? 'Slot produk ke-3 ditambahkan.' : 'Slot produk ke-3 disembunyikan.',
+          },
+          members: {
+            sub: 'Kelola pembeli aktif, status reseller, & akses produk dari satu tempat.',
+            status: '3 member contoh aktif di dashboard.',
+          },
+        };
+        if (sub) sub.textContent = copy[activeMode].sub;
+        if (status) status.textContent = copy[activeMode].status;
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMode = btn.getAttribute('data-brand-mode') || 'banner';
+          modeBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-selected', act ? 'true' : 'false');
+          });
+          if (activeMode === 'banner') themeIdx = (themeIdx + 1) % THEMES.length;
+          if (activeMode === 'identity') idIdx = (idIdx + 1) % IDENTITIES.length;
+          if (activeMode === 'font') fontIdx = (fontIdx + 1) % FONTS.length;
+          if (activeMode === 'products') showExtraProd = !showExtraProd;
+          render();
+        });
+      });
+
+      if (cycleBtn) {
+        cycleBtn.addEventListener('click', () => {
+          if (activeMode === 'banner') themeIdx = (themeIdx + 1) % THEMES.length;
+          else if (activeMode === 'identity') idIdx = (idIdx + 1) % IDENTITIES.length;
+          else if (activeMode === 'font') fontIdx = (fontIdx + 1) % FONTS.length;
+          else if (activeMode === 'products') showExtraProd = !showExtraProd;
+          else {
+            themeIdx = (themeIdx + 1) % THEMES.length;
+            idIdx = (idIdx + 1) % IDENTITIES.length;
+          }
+          render();
+        });
+      }
+
+      render();
+    }
+
+
+    // =========================================================
+    // INTERACTIVE BACKGROUND PARTICLES (CALM BOTANICAL CONSTELLATION)
+    // =========================================================
+    function initBgParticles() {
+      const canvas = document.getElementById('bg-particles-canvas');
+      if (!canvas) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pointer = { x: -9999, y: -9999, active: false };
+      let particles = [];
+      let rafId = null;
+
+      function getCount() {
+        return width < 640 ? 28 : width < 1024 ? 42 : 58;
+      }
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = getCount();
+        while (particles.length < targetCount) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.34,
+            vy: (Math.random() - 0.5) * 0.34,
+            r: 1.4 + Math.random() * 1.9,
+            tone: Math.random() > 0.45 ? 'rgba(35, 83, 71, 0.24)' : 'rgba(111, 133, 125, 0.30)',
+          });
+        }
+        if (particles.length > targetCount) particles.length = targetCount;
+      }
+
+      function step() {
+        ctx.clearRect(0, 0, width, height);
+        const linkDist = width < 640 ? 92 : 122;
+        const repelDist = width < 640 ? 88 : 118;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (pointer.active) {
+            const dx = p.x - pointer.x;
+            const dy = p.y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 0 && dist < repelDist) {
+              const force = (1 - dist / repelDist) * 0.65;
+              p.x += (dx / dist) * force * 2.2;
+              p.y += (dy / dist) * force * 2.2;
+            }
+          }
+
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+          if (p.y < -10) p.y = height + 10;
+          if (p.y > height + 10) p.y = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.tone;
+          ctx.fill();
+        }
+
+        // Subtle connecting hairline threads
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const a = particles[i];
+            const b = particles[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < linkDist) {
+              const alpha = (1 - d / linkDist) * 0.13;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = 'rgba(35, 83, 71, ' + alpha.toFixed(3) + ')';
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+            }
+          }
+        }
+
+        rafId = requestAnimationFrame(step);
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      }, { passive: true });
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) {
+          pointer.x = e.touches[0].clientX;
+          pointer.y = e.touches[0].clientY;
+          pointer.active = true;
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => {
+        setTimeout(() => { pointer.active = false; }, 350);
+      }, { passive: true });
+
+      resize();
+      step();
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && !rafId) {
+          step();
+        }
+      });
+    }
+
+    // =========================================================
+    // UNIVERSAL INTERACTIVE BUTTON RIPPLE UX
+    // =========================================================
+    function initButtonRipples() {
+      const selector = '.btn-clipon, .jalur-tab, .project-modal-trigger, #copy-collab-template-btn, #open-drawer-from-collab';
+      document.addEventListener('pointerdown', (e) => {
+        const el = e.target.closest(selector);
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 0.65;
+        const ripple = document.createElement('span');
+        ripple.className = 'btn-ripple-circle';
+        ripple.style.width = size + 'px';
+        ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        el.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 620);
+      }, { passive: true });
+    }
+
     // =========================================================
     // BOOTSTRAP ON DOM READY
     // =========================================================
@@ -3305,6 +3589,8 @@
         initCollabTemplate();
         initSatsetVideoPlayer();
         initJalurInteractive();
+        initBgParticles();
+        initButtonRipples();
       } catch (err) {
         console.error('Initialization error:', err);
       }
